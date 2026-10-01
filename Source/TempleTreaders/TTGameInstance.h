@@ -1,0 +1,69 @@
+// Fill out your copyright notice in the Description page of Project Settings.
+
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Engine/GameInstance.h"
+#include "Interfaces/OnlineSessionInterface.h"
+#include "TTGameInstance.generated.h"
+
+/**
+ * 
+ */
+
+UENUM(BlueprintType)
+enum class EOutput : uint8
+{
+	Succeeded,
+	Failed
+};
+
+UCLASS(Blueprintable)
+class TEMPLETREADERS_API UTTGameInstance : public UGameInstance
+{
+	GENERATED_BODY()
+	
+protected:
+
+	FName LobbyName = "LobbyName";
+	
+	FString ConnectString;
+
+	FDelegateHandle JoinSessionDelegateHandle;
+
+	FDelegateHandle FindLobbiesDelegateHandle;
+
+	FOnlineSessionSearchResult* SessionToJoin;
+	
+	FDelegateHandle LoginDelegateHandle;
+
+	FDelegateHandle CreateLobbyDelegateHandle;
+	
+	virtual void BeginPlay();
+
+	UFUNCTION(BlueprintCallable)
+	void Login();
+ 
+	void HandleLoginCompleted(int32 LocalUserNum, bool bWasSuccessful, const FUniqueNetId& UserId, const FString& Error);
+
+	UFUNCTION(BlueprintCallable)
+	void CreateLobby(FName KeyName = "KeyName", FString KeyValue = "KeyValue");
+
+	void HandleCreateLobbyCompleted(FName LobbyName, bool bWasSuccessful);
+	
+	UFUNCTION(BlueprintCallable, BlueprintPure)
+	FString GetPlayerUsername();
+
+	UFUNCTION(BlueprintCallable)
+	void FindLobby(FName SearchKey = "KeyName", FString SearchValue = "KeyValue");
+
+	void HandleFindLobbyCompleted(bool bWasSuccessful, TSharedRef<FOnlineSessionSearch> Search);
+
+	UFUNCTION(BlueprintCallable)
+	void JoinLobby();
+
+	void HandleJoinLobbyCompleted(FName SessionName, EOnJoinSessionCompleteResult::Type Result);
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	FString LobbyLevel;
+};

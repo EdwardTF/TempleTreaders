@@ -18,7 +18,11 @@ public class TempleTreaders : ModuleRules
 			"StateTreeModule",
 			"GameplayStateTreeModule",
 			"UMG",
-			"Slate"
+			"Slate",
+			"OnlineSubsystem",
+			"OnlineSubsystemUtils",
+			"OnlineSubsystemEOS"
+
 		});
 
 		PrivateDependencyModuleNames.AddRange(new string[] { });

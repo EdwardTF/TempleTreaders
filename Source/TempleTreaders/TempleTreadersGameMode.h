@@ -16,6 +16,10 @@ class ATempleTreadersGameMode : public AGameModeBase
 
 public:
 	ATempleTreadersGameMode();
+	
+	//UFUNCTION(BlueprintCallable)
+	//virtual void PostLogin(APlayerController* NewPlayerController) override;
+	
 };
 
 
