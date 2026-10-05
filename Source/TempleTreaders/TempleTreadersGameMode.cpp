@@ -29,41 +29,4 @@ ATempleTreadersGameMode::ATempleTreadersGameMode()
 	// This is omitted in this course to keep things simple. 
 }
 
-/*void ATempleTreadersGameMode::PostLogin(APlayerController* NewPlayerController)
-{
-	Super::PostLogin(NewPlayerController);
-	if (NewPlayerController)
-	{
-		FUniqueNetIdRepl UniqueNetIDRepl;
-		if (NewPlayerController->GetNetMode())
-		{
-			ULocalPlayer *LocalPlayerRef = NewPlayerController->GetLocalPlayer();
-			if (LocalPlayerRef)
-			{
-				UniqueNetIDRepl = LocalPlayerRef->GetPreferredUniqueNetId(); //if the player is host
-			}
-			else
-			{
-				UNetConnection *RemoteConnection = Cast<UNetConnection>(NewPlayerController->Player); // gets controlled pawn
-				check(IsValid(RemoteConnection));
-				UniqueNetIDRepl = RemoteConnection->PlayerId; 
-			}
-		}
-		else
-		{
-			UNetConnection *RemoteConnection = Cast<UNetConnection>(NewPlayerController->Player);
-			//check(IsValid(RemoteConnection));
-			UniqueNetIDRepl = RemoteConnection->PlayerId;
-		}
-		
-		TSharedPtr<const FUniqueNetId> UniqueNetId = UniqueNetIDRepl.GetUniqueNetId();
-		check(UniqueNetId != nullptr)
-		IOnlineSubsystem *Subsystem = Online::GetSubsystem(NewPlayerController->GetWorld());
-		IOnlineSessionPtr SessionRef = Subsystem->GetSessionInterface();
-		bool bRegistrationSuccess = SessionRef->RegisterPlayer(FName ("KeyName"), *UniqueNetId, false);
-		if (bRegistrationSuccess)
-		{
-			UE_LOG(LogTemp, Warning, TEXT("Successfully registered player"));
-		}
-	}
-}*/
+

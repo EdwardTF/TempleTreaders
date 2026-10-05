@@ -123,7 +123,7 @@ void UTTGameInstance::CreateLobby(FName KeyName, FString KeyValue)
     if(GEngine)
                 GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Blue, TEXT("Creating Lobby..."));
  
-    if (!Session->CreateSession(0, LobbyName, *SessionSettings))
+    if (!Session->CreateSession(0, KeyName, *SessionSettings))
     {
         UE_LOG(LogTemp, Warning, TEXT("Failed to create Lobby!"));
         if(GEngine)
@@ -317,8 +317,21 @@ void UTTGameInstance::HandleJoinLobbyCompleted(FName SessionName, EOnJoinSession
 
 void UTTGameInstance::LeaveLobby(FName KeyName)
 {
-    /*IOnlineSubsystem* Subsystem = Online::GetSubsystem(GetWorld());
-    IOnlineSessionPtr Session = Subsystem->GetSessionInterface();
+    IOnlineSubsystem* Subsystem = Online::GetSubsystem(GetWorld());
+    
+    if (IOnlineSessionPtr Session = Subsystem->GetSessionInterface())
+    {
+        DestroyLobbyDelegateHandle =
+            Session->AddOnDestroySessionCompleteDelegate_Handle(FOnDestroySessionCompleteDelegate::CreateUObject(
+                this,
+                &ThisClass::HandleDestroyLobbyCompleted));
+        
+        Session->DestroySession(KeyName);
+    }
+    
+    
+    
+    /*IOnlineSessionPtr Session = Subsystem->GetSessionInterface();
     
     FString ConnectionInfo = FString();
     Session->GetResolvedConnectString(KeyName, ConnectionInfo);
@@ -327,7 +340,18 @@ void UTTGameInstance::LeaveLobby(FName KeyName)
     
     FUniqueNetIdPtr PlayerId = Identity->GetUniquePlayerId(0);
     
-    Session->RemovePlayerFromSession(0, KeyName, *PlayerId);*/
+    Session->RemovePlayerFromSession(0, KeyName, *PlayerId);
     
-    //Session->
+    Session->DestroySession(KeyName, FOnDestroySessionCompleteDelegate::CreateUObject());*/
+    
+}
+
+void UTTGameInstance::HandleDestroyLobbyCompleted(FName KeyName, bool bSuccess)
+{
+    IOnlineSubsystem* Subsystem = Online::GetSubsystem(GetWorld());
+    
+    if (IOnlineSessionPtr Session = Subsystem->GetSessionInterface())
+    {
+        Session->ClearOnDestroySessionCompleteDelegates(this);
+    }
 }

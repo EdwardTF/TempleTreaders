@@ -24,8 +24,6 @@ class TEMPLETREADERS_API UTTGameInstance : public UGameInstance
 	GENERATED_BODY()
 	
 protected:
-
-	FName LobbyName = "LobbyName";
 	
 	FString ConnectString;
 
@@ -38,6 +36,8 @@ protected:
 	FDelegateHandle LoginDelegateHandle;
 
 	FDelegateHandle CreateLobbyDelegateHandle;
+	
+	FDelegateHandle DestroyLobbyDelegateHandle;
 	
 	virtual void BeginPlay();
 
@@ -66,6 +66,8 @@ protected:
 	
 	UFUNCTION(BlueprintCallable)
 	void LeaveLobby(FName KeyName = "KeyName");
+	
+	void HandleDestroyLobbyCompleted(FName KeyName, bool bSuccess);
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	FString LobbyLevel;
