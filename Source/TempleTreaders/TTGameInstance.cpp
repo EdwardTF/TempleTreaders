@@ -350,8 +350,22 @@ void UTTGameInstance::HandleDestroyLobbyCompleted(FName KeyName, bool bSuccess)
 {
     IOnlineSubsystem* Subsystem = Online::GetSubsystem(GetWorld());
     
-    if (IOnlineSessionPtr Session = Subsystem->GetSessionInterface())
+    if (bSuccess)
     {
-        Session->ClearOnDestroySessionCompleteDelegates(this);
+        UE_LOG(LogTemp, Warning, TEXT("Left lobby."));
+        if(GEngine)
+            GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Green, TEXT("Left lobby!"));
+        
+        if (IOnlineSessionPtr Session = Subsystem->GetSessionInterface())
+        {
+            Session->ClearOnDestroySessionCompleteDelegates(this);
+        }
     }
+    else
+    {
+        UE_LOG(LogTemp, Warning, TEXT("Left lobby failed."));
+        if(GEngine)
+            GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Green, TEXT("Left lobby failed!"));
+    }
+    
 }
