@@ -327,6 +327,7 @@ void UTTGameInstance::LeaveLobby(FName KeyName)
                 &ThisClass::HandleDestroyLobbyCompleted));
         
         Session->DestroySession(KeyName);
+        Session->UnregisterPlayer
     }
     
     
@@ -340,9 +341,7 @@ void UTTGameInstance::LeaveLobby(FName KeyName)
     
     FUniqueNetIdPtr PlayerId = Identity->GetUniquePlayerId(0);
     
-    Session->RemovePlayerFromSession(0, KeyName, *PlayerId);
-    
-    Session->DestroySession(KeyName, FOnDestroySessionCompleteDelegate::CreateUObject());*/
+    Session->RemovePlayerFromSession(0, KeyName, *PlayerId);*/
     
 }
 

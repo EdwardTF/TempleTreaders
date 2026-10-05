@@ -27,6 +27,7 @@ ATempleTreadersGameMode::ATempleTreadersGameMode()
 	
 	// Tutorial 3: In a real game you may want to have a waiting room before sending players to the level. You can use seamless travel to do this and persist the EOS Session across levels. 
 	// This is omitted in this course to keep things simple. 
+	
 }
 
 
