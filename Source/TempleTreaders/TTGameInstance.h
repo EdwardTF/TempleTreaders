@@ -64,6 +64,9 @@ protected:
 
 	void HandleJoinLobbyCompleted(FName SessionName, EOnJoinSessionCompleteResult::Type Result);
 	
+	UFUNCTION(BlueprintCallable)
+	void LeaveLobby(FName KeyName = "KeyName");
+	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	FString LobbyLevel;
 };
