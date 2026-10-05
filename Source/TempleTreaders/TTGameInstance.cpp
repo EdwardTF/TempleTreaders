@@ -317,14 +317,17 @@ void UTTGameInstance::HandleJoinLobbyCompleted(FName SessionName, EOnJoinSession
 
 void UTTGameInstance::LeaveLobby(FName KeyName)
 {
-    IOnlineSubsystem* Subsystem = Online::GetSubsystem(GetWorld());
+    /*IOnlineSubsystem* Subsystem = Online::GetSubsystem(GetWorld());
     IOnlineSessionPtr Session = Subsystem->GetSessionInterface();
+    
+    FString ConnectionInfo = FString();
+    Session->GetResolvedConnectString(KeyName, ConnectionInfo);
     
     IOnlineIdentityPtr Identity = Subsystem->GetIdentityInterface();
     
     FUniqueNetIdPtr PlayerId = Identity->GetUniquePlayerId(0);
     
-    Session->RemovePlayerFromSession(0, KeyName, *PlayerId);
+    Session->RemovePlayerFromSession(0, KeyName, *PlayerId);*/
     
     //Session->
 }
