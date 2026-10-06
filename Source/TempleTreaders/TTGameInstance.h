@@ -39,6 +39,8 @@ protected:
 	
 	FDelegateHandle DestroyLobbyDelegateHandle;
 	
+	FDelegateHandle ParticipantLeftDelegateHandle;
+	
 	virtual void BeginPlay();
 
 	UFUNCTION(BlueprintCallable)
@@ -50,6 +52,10 @@ protected:
 	void CreateLobby(FName KeyName = "KeyName", FString KeyValue = "KeyValue");
 
 	void HandleCreateLobbyCompleted(FName LobbyName, bool bWasSuccessful);
+	
+	
+	void SetupNotifications();
+	
 	
 	UFUNCTION(BlueprintCallable, BlueprintPure)
 	FString GetPlayerUsername();
@@ -68,6 +74,8 @@ protected:
 	void LeaveLobby(FName KeyName = "KeyName");
 	
 	void HandleDestroyLobbyCompleted(FName KeyName, bool bSuccess);
+	
+	void HandleParticipantLeft(FName EOSLobbyName, const FUniqueNetId& NetId, EOnSessionParticipantLeftReason LeaveReason);
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	FString LobbyLevel;

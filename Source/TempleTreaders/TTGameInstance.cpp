@@ -9,6 +9,7 @@
 #include "Interfaces/OnlineIdentityInterface.h"
 
 #include "OnlineSessionSettings.h"
+#include "TempleTreaders.h"
 #include "TempleTreadersGameMode.h"
 #include "GameFramework/GameSession.h"
 #include "Interfaces/OnlineSessionDelegates.h"
@@ -158,6 +159,20 @@ void UTTGameInstance::HandleCreateLobbyCompleted(FName EOSLobbyName, bool bWasSu
     // Clear our handle and reset the delegate. 
     Session->ClearOnCreateSessionCompleteDelegate_Handle(CreateLobbyDelegateHandle);
     CreateLobbyDelegateHandle.Reset();
+}
+
+void UTTGameInstance::SetupNotifications()
+{
+    IOnlineSubsystem* Subsystem = Online::GetSubsystem(GetWorld());
+    IOnlineSessionPtr Session = Subsystem ? Subsystem->GetSessionInterface() : nullptr;
+    
+    if (Session.IsValid())
+    {
+        ParticipantLeftDelegateHandle =
+            Session->AddOnSessionParticipantLeftDelegate_Handle(FOnSessionParticipantLeftDelegate::CreateUObject(
+                this,
+                &ThisClass::HandleParticipantLeft));
+    }
 }
 
 FString UTTGameInstance::GetPlayerUsername()
@@ -326,22 +341,11 @@ void UTTGameInstance::LeaveLobby(FName KeyName)
                 this,
                 &ThisClass::HandleDestroyLobbyCompleted));
         
+        IOnlineIdentityPtr Identity = Subsystem->GetIdentityInterface();
+        
+        FUniqueNetIdPtr PlayerId = Identity->GetUniquePlayerId(0);
         Session->DestroySession(KeyName);
-        Session->UnregisterPlayer
     }
-    
-    
-    
-    /*IOnlineSessionPtr Session = Subsystem->GetSessionInterface();
-    
-    FString ConnectionInfo = FString();
-    Session->GetResolvedConnectString(KeyName, ConnectionInfo);
-    
-    IOnlineIdentityPtr Identity = Subsystem->GetIdentityInterface();
-    
-    FUniqueNetIdPtr PlayerId = Identity->GetUniquePlayerId(0);
-    
-    Session->RemovePlayerFromSession(0, KeyName, *PlayerId);*/
     
 }
 
@@ -367,4 +371,14 @@ void UTTGameInstance::HandleDestroyLobbyCompleted(FName KeyName, bool bSuccess)
             GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Green, TEXT("Left lobby failed!"));
     }
     
+}
+
+void UTTGameInstance::HandleParticipantLeft(FName LobbyName, const FUniqueNetId& NetId, EOnSessionParticipantLeftReason LeaveReason)
+{
+    IOnlineSubsystem* Subsystem = Online::GetSubsystem(GetWorld());
+    IOnlineSessionPtr Session = Subsystem->GetSessionInterface();
+    
+    UE_LOG(LogTempleTreaders, Verbose, TEXT("[AEOSPlayerController::HandleParticipantLeft] Player left lobby %s."), *LobbyName.ToString());
+    
+    Session->UnregisterPlayer(LobbyName, NetId);
 }
