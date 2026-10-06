@@ -236,7 +236,6 @@ void UTTGameInstance::HandleFindLobbyCompleted(bool bWasSuccessful, TSharedRef<F
 	UE_LOG(LogTemp, Warning, TEXT("No lobbies found."));
 	    if(GEngine)
 	        GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Blue, TEXT("No lobbies found!"));
-            CreateLobby();
             return; 
         }
 
@@ -330,7 +329,7 @@ void UTTGameInstance::HandleJoinLobbyCompleted(FName SessionName, EOnJoinSession
     JoinSessionDelegateHandle.Reset();
 }
 
-void UTTGameInstance::LeaveLobby(FName KeyName)
+void UTTGameInstance::DestroyLobby(FName KeyName)
 {
     IOnlineSubsystem* Subsystem = Online::GetSubsystem(GetWorld());
     
@@ -371,6 +370,16 @@ void UTTGameInstance::HandleDestroyLobbyCompleted(FName KeyName, bool bSuccess)
             GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Green, TEXT("Left lobby failed!"));
     }
     
+}
+
+void UTTGameInstance::PlayerLeave(FName KeyName)
+{
+    IOnlineSubsystem* Subsystem = Online::GetSubsystem(GetWorld());
+    IOnlineSessionPtr Session = Subsystem->GetSessionInterface();
+    
+    IOnlineIdentityPtr Identity = Subsystem->GetIdentityInterface();
+    FUniqueNetIdPtr PlayerId = Identity->GetUniquePlayerId(0);
+    Session->RemovePlayerFromSession(0, KeyName, *PlayerId);
 }
 
 void UTTGameInstance::HandleParticipantLeft(FName LobbyName, const FUniqueNetId& NetId, EOnSessionParticipantLeftReason LeaveReason)

@@ -71,9 +71,12 @@ protected:
 	void HandleJoinLobbyCompleted(FName SessionName, EOnJoinSessionCompleteResult::Type Result);
 	
 	UFUNCTION(BlueprintCallable)
-	void LeaveLobby(FName KeyName = "KeyName");
+	void DestroyLobby(FName KeyName = "KeyName");
 	
 	void HandleDestroyLobbyCompleted(FName KeyName, bool bSuccess);
+	
+	UFUNCTION(BlueprintCallable)
+	void PlayerLeave(FName KeyName = "KeyName");
 	
 	void HandleParticipantLeft(FName EOSLobbyName, const FUniqueNetId& NetId, EOnSessionParticipantLeftReason LeaveReason);
 	
