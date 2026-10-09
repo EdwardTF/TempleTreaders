@@ -372,14 +372,25 @@ void UTTGameInstance::HandleDestroyLobbyCompleted(FName KeyName, bool bSuccess)
     
 }
 
-void UTTGameInstance::PlayerLeave(FName KeyName)
+void UTTGameInstance::GetPlayerId(FName KeyName)
+{
+    IOnlineSubsystem* Subsystem = Online::GetSubsystem(GetWorld());
+    IOnlineIdentityPtr Identity = Subsystem->GetIdentityInterface();
+    
+    FUniqueNetIdRepl NetId = Identity->GetUniquePlayerId(0);
+    
+    PlayerLeave_Implementation(NetId, KeyName);
+    
+}
+
+void UTTGameInstance::PlayerLeave_Implementation(FUniqueNetIdRepl NetId, FName KeyName)
 {
     IOnlineSubsystem* Subsystem = Online::GetSubsystem(GetWorld());
     IOnlineSessionPtr Session = Subsystem->GetSessionInterface();
     
-    IOnlineIdentityPtr Identity = Subsystem->GetIdentityInterface();
-    FUniqueNetIdPtr PlayerId = Identity->GetUniquePlayerId(0);
-    Session->RemovePlayerFromSession(0, KeyName, *PlayerId);
+    Session->UnregisterPlayer(KeyName, *NetId);
+    
+    UE_LOG(LogTempleTreaders, Warning, TEXT("[AEOSPlayerController::HandleParticipantLeft] Player left lobby %s."), *KeyName.ToString());
 }
 
 void UTTGameInstance::HandleParticipantLeft(FName LobbyName, const FUniqueNetId& NetId, EOnSessionParticipantLeftReason LeaveReason)

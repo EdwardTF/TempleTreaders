@@ -76,7 +76,10 @@ protected:
 	void HandleDestroyLobbyCompleted(FName KeyName, bool bSuccess);
 	
 	UFUNCTION(BlueprintCallable)
-	void PlayerLeave(FName KeyName = "KeyName");
+	void GetPlayerId(FName KeyName = "KeyName");
+	
+	UFUNCTION(Server, Reliable)
+	void PlayerLeave(FUniqueNetIdRepl NetId, FName KeyName = "KeyName");
 	
 	void HandleParticipantLeft(FName EOSLobbyName, const FUniqueNetId& NetId, EOnSessionParticipantLeftReason LeaveReason);
 	
