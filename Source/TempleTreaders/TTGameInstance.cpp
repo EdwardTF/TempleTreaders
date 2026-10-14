@@ -156,6 +156,11 @@ void UTTGameInstance::HandleCreateLobbyCompleted(FName EOSLobbyName, bool bWasSu
             GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, TEXT("Failed to create Lobby!"));
     }
  
+    //Setup Notifications for when a player joins or leaves. cant he here since instance is not replicated
+    UGameplayStatics::GetPlayerController(GetWorld(), 0);
+    ATempleTreadersPlayerController* PlayerController = Cast<ATempleTreadersPlayerController>(UGameplayStatics::GetPlayerController(GetWorld(), 0));
+    PlayerController->SetupNotifications();
+    
     // Clear our handle and reset the delegate. 
     Session->ClearOnCreateSessionCompleteDelegate_Handle(CreateLobbyDelegateHandle);
     CreateLobbyDelegateHandle.Reset();
@@ -322,8 +327,11 @@ void UTTGameInstance::HandleJoinLobbyCompleted(FName SessionName, EOnJoinSession
 	        GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Green, TEXT("Joined lobby!"));
    
     }
-
- 
+    //Setup Notifications for when a player joins or leaves. cant he here since instance is not replicated
+    UGameplayStatics::GetPlayerController(GetWorld(), 0);
+    ATempleTreadersPlayerController* PlayerController = Cast<ATempleTreadersPlayerController>(UGameplayStatics::GetPlayerController(GetWorld(), 0));
+    PlayerController->SetupNotifications();
+    
     // Clear our handle and reset the delegate. 
     Session->ClearOnJoinSessionCompleteDelegate_Handle(JoinSessionDelegateHandle);
     JoinSessionDelegateHandle.Reset();

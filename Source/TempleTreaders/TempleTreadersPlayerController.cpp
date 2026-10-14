@@ -98,3 +98,26 @@ void ATempleTreadersPlayerController::PlayerLeave_Implementation(FUniqueNetIdRep
 	 
 	Session->UnregisterPlayer(KeyName, *NetId);
 }
+
+void ATempleTreadersPlayerController::SetupNotifications()
+{
+	// Tutorial 7: EOS Lobbies are great as there are notifications sent for our backend when there are changes to lobbies (ex: Participant Joins/Leaves, lobby or lobby member data is updated, etc...) 
+	IOnlineSubsystem* Subsystem = Online::GetSubsystem(GetWorld());
+	IOnlineSessionPtr Session = Subsystem->GetSessionInterface();
+ 
+	// In this tutorial we're only giving an example of a notification for when a participant joins/leaves the lobby. The approach is similar for other notifications. 
+	
+	Session->AddOnSessionParticipantLeftDelegate_Handle(FOnSessionParticipantLeftDelegate::CreateUObject(
+		this,
+		&ThisClass::HandleParticipantChanged)); 
+
+}
+ 
+void ATempleTreadersPlayerController::HandleParticipantChanged(FName EOSLobbyName, const FUniqueNetId& NetId, EOnSessionParticipantLeftReason EReason)
+{
+	IOnlineSubsystem* Subsystem = Online::GetSubsystem(GetWorld());
+	IOnlineSessionPtr Session = Subsystem->GetSessionInterface();
+	Session->UnregisterPlayer(TEXT("KeyName"), NetId);
+	if(GEngine)
+		GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Blue, TEXT("Player Left"));
+}

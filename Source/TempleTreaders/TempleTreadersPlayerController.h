@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/PlayerController.h"
+#include "Interfaces/OnlineSessionInterface.h"
 #include "TempleTreadersPlayerController.generated.h"
 
 class UInputMappingContext;
@@ -23,6 +24,7 @@ public:
 
 	/** Constructor */
 	ATempleTreadersPlayerController();
+	void SetupNotifications();
 
 protected:
 	
@@ -31,6 +33,13 @@ protected:
 	
 	UFUNCTION(Server, Reliable, BlueprintCallable)
 	void PlayerLeave(FUniqueNetIdRepl NetId, FName KeyName = "KeyName");
+	
+	void HandleCreateLobbyCompleted(FName LobbyName, bool bWasSuccessful);
+	
+	
+ 
+	// Callback function. This function will run when a lobby participant joins / leaves.
+	void HandleParticipantChanged(FName EOSLobbyName, const FUniqueNetId& NetId, EOnSessionParticipantLeftReason EReason); 
 
 	/** Input Mapping Contexts */
 	UPROPERTY(EditAnywhere, Category="Input|Input Mappings")
@@ -46,6 +55,8 @@ protected:
 
 	/** Pointer to the mobile controls widget */
 	TObjectPtr<UUserWidget> MobileControlsWidget;
+	
+	FDelegateHandle CreateLobbyDelegateHandle;  
 
 	/** Gameplay initialization */
 	virtual void BeginPlay() override;
