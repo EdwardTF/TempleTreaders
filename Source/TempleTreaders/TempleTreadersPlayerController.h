@@ -25,6 +25,12 @@ public:
 	ATempleTreadersPlayerController();
 
 protected:
+	
+	UFUNCTION(BlueprintCallable)
+	FUniqueNetIdRepl GetPlayerId(FName KeyName = "KeyName");
+	
+	UFUNCTION(Server, Reliable, BlueprintCallable)
+	void PlayerLeave(FUniqueNetIdRepl NetId, FName KeyName = "KeyName");
 
 	/** Input Mapping Contexts */
 	UPROPERTY(EditAnywhere, Category="Input|Input Mappings")

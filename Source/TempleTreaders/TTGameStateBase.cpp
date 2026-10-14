@@ -16,6 +16,8 @@ FUniqueNetIdRepl ATTGameStateBase::GetPlayerId(FName KeyName)
     
 	//PlayerLeave_Implementation(NetId, KeyName);
 	
+	UE_LOG(LogTemp, Warning, TEXT("Fetching player Id"));
+	
 	return NetId;
 }
 
@@ -24,5 +26,7 @@ void ATTGameStateBase::PlayerLeave_Implementation(FUniqueNetIdRepl NetId, FName 
 	IOnlineSubsystem* Subsystem = Online::GetSubsystem(GetWorld());
 	IOnlineSessionPtr Session = Subsystem->GetSessionInterface();
     
+	UE_LOG(LogTemp, Warning, TEXT("Removing player from lobby"));
+	 
 	Session->UnregisterPlayer(KeyName, *NetId);
 }
