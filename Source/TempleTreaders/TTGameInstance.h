@@ -80,6 +80,7 @@ protected:
 	
 	UFUNCTION(Server, Reliable)
 	void PlayerLeave(FUniqueNetIdRepl NetId, FName KeyName = "KeyName");
+
 	
 	void HandleParticipantLeft(FName EOSLobbyName, const FUniqueNetId& NetId, EOnSessionParticipantLeftReason LeaveReason);
 	

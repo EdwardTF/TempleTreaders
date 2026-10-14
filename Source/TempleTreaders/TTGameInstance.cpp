@@ -393,6 +393,7 @@ void UTTGameInstance::PlayerLeave_Implementation(FUniqueNetIdRepl NetId, FName K
     UE_LOG(LogTempleTreaders, Warning, TEXT("[AEOSPlayerController::HandleParticipantLeft] Player left lobby %s."), *KeyName.ToString());
 }
 
+
 void UTTGameInstance::HandleParticipantLeft(FName LobbyName, const FUniqueNetId& NetId, EOnSessionParticipantLeftReason LeaveReason)
 {
     IOnlineSubsystem* Subsystem = Online::GetSubsystem(GetWorld());
