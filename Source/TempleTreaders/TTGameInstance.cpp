@@ -22,7 +22,7 @@ void UTTGameInstance::BeginPlay()
     // Tutorial 2: On BeginPlay call our login function. This is only on the GameClient, not on the DedicatedServer. 
     Super::Init(); // Call parent class BeginPlay() function
     
-    Login();
+    //Login();
 }
 
 void UTTGameInstance::Login()
@@ -382,12 +382,12 @@ void UTTGameInstance::HandleDestroyLobbyCompleted(FName KeyName, bool bSuccess)
 
 void UTTGameInstance::GetPlayerId(FName KeyName)
 {
-    IOnlineSubsystem* Subsystem = Online::GetSubsystem(GetWorld());
-    IOnlineIdentityPtr Identity = Subsystem->GetIdentityInterface();
+  
+        IOnlineSubsystem* Subsystem = Online::GetSubsystem(GetWorld());
+        IOnlineIdentityPtr Identity = Subsystem->GetIdentityInterface();
     
-    FUniqueNetIdRepl NetId = Identity->GetUniquePlayerId(0);
-    
-    PlayerLeave_Implementation(NetId, KeyName);
+        FUniqueNetIdRepl NetId = Identity->GetUniquePlayerId(0);
+        PlayerLeave_Implementation(NetId, KeyName);
     
 }
 

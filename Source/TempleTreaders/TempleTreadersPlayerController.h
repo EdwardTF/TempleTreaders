@@ -28,16 +28,61 @@ public:
 
 protected:
 	
+	FString ConnectString;
+
+	FDelegateHandle JoinSessionDelegateHandle;
+
+	FDelegateHandle FindLobbiesDelegateHandle;
+
+	FOnlineSessionSearchResult* SessionToJoin;
+	
+	FDelegateHandle LoginDelegateHandle;
+
+	FDelegateHandle CreateLobbyDelegateHandle;
+	
+	FDelegateHandle DestroyLobbyDelegateHandle;
+	
+	FDelegateHandle ParticipantLeftDelegateHandle;
+	
+	virtual void BeginPlay();
+	
+	UFUNCTION(BlueprintCallable)
+	void Login();
+ 
+	void HandleLoginCompleted(int32 LocalUserNum, bool bWasSuccessful, const FUniqueNetId& UserId, const FString& Error);
+
+	UFUNCTION(BlueprintCallable)
+	void CreateLobby(FName KeyName = "KeyName", FString KeyValue = "KeyValue");
+
+	void HandleCreateLobbyCompleted(FName LobbyName, bool bWasSuccessful);
+	
+	
+	UFUNCTION(BlueprintCallable, BlueprintPure)
+	FString GetPlayerUsername();
+
+	UFUNCTION(BlueprintCallable)
+	void FindLobby(FName SearchKey = "KeyName", FString SearchValue = "KeyValue");
+
+	void HandleFindLobbyCompleted(bool bWasSuccessful, TSharedRef<FOnlineSessionSearch> Search);
+
+	UFUNCTION(BlueprintCallable)
+	void JoinLobby();
+
+	void HandleJoinLobbyCompleted(FName SessionName, EOnJoinSessionCompleteResult::Type Result);
+	
+	UFUNCTION(BlueprintCallable)
+	void DestroyLobby(FName KeyName = "KeyName");
+	
+	void HandleDestroyLobbyCompleted(FName KeyName, bool bSuccess);
+	
 	UFUNCTION(BlueprintCallable)
 	FUniqueNetIdRepl GetPlayerId(FName KeyName = "KeyName");
 	
 	UFUNCTION(Server, Reliable, BlueprintCallable)
 	void PlayerLeave(FUniqueNetIdRepl NetId, FName KeyName = "KeyName");
 	
-	void HandleCreateLobbyCompleted(FName LobbyName, bool bWasSuccessful);
 	
 	
- 
 	// Callback function. This function will run when a lobby participant joins / leaves.
 	void HandleParticipantChanged(FName EOSLobbyName, const FUniqueNetId& NetId, EOnSessionParticipantLeftReason EReason); 
 
@@ -56,12 +101,10 @@ protected:
 	/** Pointer to the mobile controls widget */
 	TObjectPtr<UUserWidget> MobileControlsWidget;
 	
-	FDelegateHandle CreateLobbyDelegateHandle;  
-
-	/** Gameplay initialization */
-	virtual void BeginPlay() override;
 
 	/** Input mapping context setup */
 	virtual void SetupInputComponent() override;
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	FString LobbyLevel;
 };
