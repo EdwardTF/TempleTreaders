@@ -7,6 +7,16 @@
 #include "TempleTreaders.h"
 #include "Interfaces/OnlineIdentityInterface.h"
 #include "Interfaces/OnlineSessionInterface.h"
+#include "Net/UnrealNetwork.h"
+
+
+void ATTGameStateBase::GetLifetimeReplicatedProps(TArray< FLifetimeProperty > & OutLifetimeProps) const
+{
+	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
+
+	DOREPLIFETIME(ATTGameStateBase, NumberOfReadyPlayers);
+}
+
 
 FUniqueNetIdRepl ATTGameStateBase::GetPlayerId(FName KeyName)
 {

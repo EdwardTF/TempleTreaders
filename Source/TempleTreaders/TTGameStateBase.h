@@ -13,11 +13,11 @@ UCLASS()
 class TEMPLETREADERS_API ATTGameStateBase : public AGameStateBase
 {
 	GENERATED_BODY()
-public:
-	UPROPERTY(BlueprintReadWrite)
-	int NumberOfReadyPlayers;
 	
 protected:
+	
+	UPROPERTY(Replicated)
+	int NumberOfReadyPlayers;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	FString TempleLevel;
