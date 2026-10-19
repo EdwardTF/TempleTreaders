@@ -13,13 +13,25 @@ UCLASS()
 class TEMPLETREADERS_API ATTGameStateBase : public AGameStateBase
 {
 	GENERATED_BODY()
+public:
+	UPROPERTY(BlueprintReadWrite)
+	int NumberOfReadyPlayers;
 	
 protected:
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	FString TempleLevel;
 	
 	UFUNCTION(BlueprintCallable)
 	FUniqueNetIdRepl GetPlayerId(FName KeyName = "KeyName");
 	
 	UFUNCTION(Server, Reliable, BlueprintCallable)
 	void PlayerLeave(FUniqueNetIdRepl NetId, FName KeyName = "KeyName");
+	
+	UFUNCTION(BlueprintCallable)
+	void ReadyUp(bool bReady);
+	
+	UFUNCTION(BlueprintCallable)
+	void StartGame();
 	
 };

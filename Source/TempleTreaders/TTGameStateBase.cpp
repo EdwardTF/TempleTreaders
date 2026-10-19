@@ -4,6 +4,7 @@
 #include "TTGameStateBase.h"
 #include "OnlineSubsystem.h"
 #include "OnlineSubsystemUtils.h"
+#include "TempleTreaders.h"
 #include "Interfaces/OnlineIdentityInterface.h"
 #include "Interfaces/OnlineSessionInterface.h"
 
@@ -29,4 +30,39 @@ void ATTGameStateBase::PlayerLeave_Implementation(FUniqueNetIdRepl NetId, FName 
 	UE_LOG(LogTemp, Warning, TEXT("Removing player from lobby"));
 	 
 	Session->UnregisterPlayer(KeyName, *NetId);
+}
+
+void ATTGameStateBase::ReadyUp(bool bReady)
+{
+	if (bReady)
+	{
+		NumberOfReadyPlayers ++;
+		GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Blue, TEXT("up"));
+	}
+	{
+		NumberOfReadyPlayers --;
+	}
+}
+
+void ATTGameStateBase::StartGame()
+{
+	IOnlineSubsystem* Subsystem = Online::GetSubsystem(GetWorld());
+	IOnlineIdentityPtr Identity = Subsystem->GetIdentityInterface();
+	TArray<TSharedPtr<FUserOnlineAccount>>PlayerList = Identity->GetAllUserAccounts();
+	
+	if (NumberOfReadyPlayers >= PlayerList.Num())
+	{
+		FURL TravelURL;
+		TravelURL.Map = TempleLevel;
+		GetWorld()->Listen(TravelURL);
+		GetWorld()->ServerTravel(TempleLevel, true);
+		GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Blue, TEXT("Starting Game"));
+	}
+	else
+	{
+		GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Blue, TEXT("Not All players are ready"));
+		UE_LOG(LogTemp, Warning, TEXT("Lobby: %i Created!"), PlayerList.Num());
+	}
+	
+	
 }
