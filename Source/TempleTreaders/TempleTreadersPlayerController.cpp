@@ -460,3 +460,14 @@ void ATempleTreadersPlayerController::HandleParticipantChanged(FName EOSLobbyNam
 	if(GEngine)
 		GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Blue, TEXT("Player Left"));
 }
+
+void ATempleTreadersPlayerController::ExitTemple()
+{
+	IOnlineSubsystem* Subsystem = Online::GetSubsystem(GetWorld());
+	IOnlineIdentityPtr Identity = Subsystem->GetIdentityInterface();
+	FURL TravelURL;
+	TravelURL.Map = LobbyLevel;
+	GetWorld()->Listen(TravelURL);
+	GetWorld()->ServerTravel(LobbyLevel, true);
+	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Blue, TEXT("Back to Lobby"));
+}

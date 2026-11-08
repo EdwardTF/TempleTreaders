@@ -107,4 +107,7 @@ protected:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	FString LobbyLevel;
+	
+	UFUNCTION(BlueprintCallable)
+	void ExitTemple();
 };
