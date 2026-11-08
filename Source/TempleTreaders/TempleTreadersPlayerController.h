@@ -108,6 +108,12 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	FString LobbyLevel;
 	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	FString TempleLevel;
+	
 	UFUNCTION(BlueprintCallable)
 	void ExitTemple();
+	
+	UFUNCTION(BlueprintCallable)
+	void StartGame();
 };

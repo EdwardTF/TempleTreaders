@@ -471,3 +471,21 @@ void ATempleTreadersPlayerController::ExitTemple()
 	GetWorld()->ServerTravel(LobbyLevel, true);
 	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Blue, TEXT("Back to Lobby"));
 }
+
+void ATempleTreadersPlayerController::StartGame()
+{
+	IOnlineSubsystem* Subsystem = Online::GetSubsystem(GetWorld());
+	IOnlineIdentityPtr Identity = Subsystem->GetIdentityInterface();
+	TArray<TSharedPtr<FUserOnlineAccount>>PlayerList = Identity->GetAllUserAccounts();
+	
+
+	FURL TravelURL;
+	TravelURL.Map = TempleLevel;
+	GetWorld()->Listen(TravelURL);
+	GetWorld()->ServerTravel(TempleLevel, true);
+	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Blue, TEXT("Starting Game"));
+	UE_LOG(LogTemp, Warning, TEXT("Lobby: %i Created!"), PlayerList.Num());
+
+	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Blue, TEXT("Not All players are ready"));
+	UE_LOG(LogTemp, Warning, TEXT("Lobby: %i Created!"), PlayerList.Num());
+}
