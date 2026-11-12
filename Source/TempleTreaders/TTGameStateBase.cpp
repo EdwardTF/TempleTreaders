@@ -68,6 +68,7 @@ void ATTGameStateBase::StartGame()
 		GetWorld()->Listen(TravelURL);
 		GetWorld()->ServerTravel(TempleLevel, true);
 		GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Blue, TEXT("Starting Game"));
+		UE_LOG(LogTemp, Warning, TEXT("Lobby: %i Created!"), PlayerList.Num());
 	}
 	else
 	{

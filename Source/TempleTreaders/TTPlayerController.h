@@ -16,6 +16,9 @@ class TEMPLETREADERS_API ATTPlayerController : public APlayerController
 	GENERATED_BODY()
 	
 protected:
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	FString TempleLevel;
 
 	FName LobbyName = "LobbyName";
 	
@@ -50,6 +53,9 @@ protected:
 
 	UFUNCTION(BlueprintCallable)
 	void JoinLobby();
+	
+	UFUNCTION(BlueprintCallable)
+	void StartGame();
 
 	void HandleJoinLobbyCompleted(FName SessionName, EOnJoinSessionCompleteResult::Type Result);
 };
