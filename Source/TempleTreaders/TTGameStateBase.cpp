@@ -78,3 +78,12 @@ void ATTGameStateBase::StartGame()
 	
 	
 }
+
+void ATTGameStateBase::GetNumberOfPlayers()
+{
+	IOnlineSubsystem* Subsystem = Online::GetSubsystem(GetWorld());
+	IOnlineIdentityPtr Identity = Subsystem->GetIdentityInterface();
+	TArray<TSharedPtr<FUserOnlineAccount>>PlayerList = Identity->GetAllUserAccounts();
+	
+	NumberOfPlayers = PlayerList.Num();
+}

@@ -18,6 +18,8 @@ protected:
 	
 	UPROPERTY(Replicated)
 	int NumberOfReadyPlayers;
+	UPROPERTY(BlueprintReadOnly)
+	int NumberOfPlayers;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	FString TempleLevel;
@@ -33,5 +35,8 @@ protected:
 	
 	UFUNCTION(BlueprintCallable)
 	void StartGame();
+	
+	UFUNCTION(BlueprintCallable)
+	void GetNumberOfPlayers();
 	
 };
