@@ -16,7 +16,7 @@ class TEMPLETREADERS_API ATTGameStateBase : public AGameStateBase
 	
 protected:
 	
-	UPROPERTY(Replicated)
+	UPROPERTY(Replicated, BlueprintReadOnly)
 	int NumberOfReadyPlayers;
 	UPROPERTY(BlueprintReadOnly)
 	int NumberOfPlayers;
