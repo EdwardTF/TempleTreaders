@@ -136,7 +136,7 @@ void ATempleTreadersPlayerController::CreateLobby(FName KeyName, FString KeyValu
             &ThisClass::HandleCreateLobbyCompleted));
     //These are the settings for the lobby
     TSharedRef<FOnlineSessionSettings> SessionSettings = MakeShared<FOnlineSessionSettings>();
-    SessionSettings->NumPublicConnections = 2; //We will test our sessions with 2 players to keep things simple
+    SessionSettings->NumPublicConnections = 3; //We will test our sessions with 2 players to keep things simple
     SessionSettings->bShouldAdvertise = true; //This creates a public match and will be searchable.
     SessionSettings->bUsesPresence = false;   //No presence on dedicated server. This requires a local user.
     SessionSettings->bAllowJoinViaPresence = false;
